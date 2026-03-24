@@ -5,7 +5,6 @@ const bootcampRouter = express.Router();
 
 bootcampRouter.use(express.json())
 
-
 bootcampRouter.route('/')
 .get(getAllBootcamps)
 .post(addBootcamp);

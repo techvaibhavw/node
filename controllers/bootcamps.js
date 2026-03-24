@@ -1,31 +1,48 @@
+import BootcampModel from "../models/BootcampModel.js";
+
 const todos = [
     { id: 1, title: 'to study', completed: false},
     { id: 2, title: 'to go to gym', completed: true}
 ]
 
 
-export const getAllBootcamps = (req, res, next) => {
-    res.status(200).send({
+export const getAllBootcamps = async (req, res, next) => {
+    try {
+        const bootcamps = await BootcampModel.find();
+        if(bootcamps) {
+res.status(200).send({
         success: true,
-        data: todos
+        data: bootcamps
     })
+        }
+    } catch (err) {
+        next(err);
+    }
 }
 
-export const getBootcamp = (req, res, next) => {
+export const getBootcamp = async (req, res, next) => {
     const id = Number(req.params.id);
-    res.status(200).send({
+    try {
+        const bootCampById = await BootcampModel.findById(id);
+        if(bootCampById) {
+            res.status(200).send({
         success: true,
-        data: todos.filter((todo) => todo.id === id)
+        data: bootCampById
     })
+        }
+    } catch (err) {
+        next(err);
+    }
 }
 
-export const addBootcamp = (req, res, next) => {
-    const id = Number(req.params.id);
+export const addBootcamp = async (req, res, next) => {
+    const id = todos.length + 1;
     const title = req.body.title;
+    const addTodo = await BootcampModel.create({ title })
     todos.push({id, title, completed: false})
     res.status(200).send({
         success: true,
-        data: todos
+        data: addTodo
     })
 }
 
